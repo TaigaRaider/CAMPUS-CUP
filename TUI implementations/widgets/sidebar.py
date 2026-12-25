@@ -43,6 +43,10 @@ class Sidebar(Widget):
     Emits NavButton / LogoutPressed messages for the app to handle.
     """
 
+    # Teams and leagues are browsed on the Discover screen; they have no
+    # screens of their own.
+    NAV_SCREENS = {"teams": "discover", "leagues": "discover"}
+
     CSS = """  /* Sidebar styling is in theme.tcss */  """
 
     def __init__(self, username: str, role: str, is_admin: bool = False, **kwargs):
@@ -76,7 +80,7 @@ class Sidebar(Widget):
             self.post_message(LogoutPressed())
         elif button_id.startswith("nav-"):
             target = button_id.replace("nav-", "")
-            self.post_message(NavButton(target))
+            self.post_message(NavButton(self.NAV_SCREENS.get(target, target)))
 
     def highlight_button(self, nav_id: str) -> None:
         """Visually highlight the active nav button.
